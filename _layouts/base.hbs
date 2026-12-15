@@ -100,6 +100,20 @@ pageId: base
 
 	{{> common/favicons/fav-icons }}
 
+	<!-- Decap CMS: Netlify Identity invite and password links land on this page. Load the
+	     Identity widget only for those links, so visitors never download it. -->
+	<script>
+		if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+			var s = document.createElement("script");
+			s.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
+			s.onload = function () {
+				window.netlifyIdentity.on("login", function () {
+					document.location.href = "/admin/";
+				});
+			};
+			document.head.appendChild(s);
+		}
+	</script>
 </head>
 
 <body class="{{ bodyClass }}">

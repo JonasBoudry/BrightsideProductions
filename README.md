@@ -35,6 +35,21 @@ Run `npm run build`. The output is written to `dist/html/`, and the site itself 
     -   **scss**: scss files for the theme
     -   **\*.hbs**: the pages of the site
 
+## Content editing (Decap CMS)
+
+The editor lives at **https://www.brightsideproductions.be/admin/**. Each page of the site is a collection, and each of its sections is one of the JSON files in `_data/bp/`. Every save is a commit on `main`, and Netlify rebuilds the site from it. Uploaded images go to `sites/bp/assets/media/uploads`. The settings are in `sites/bp/admin/config.yml`.
+
+### One-time Netlify setup
+
+1. In the Netlify site, go to **Project configuration > Identity** and enable Identity.
+2. Under **Registration**, set it to **Invite only**.
+3. Under **Services > Git Gateway**, enable Git Gateway.
+4. Under **Identity > Users**, invite the editors. The invite link opens the homepage, which sends them on to `/admin/` to set a password.
+
+### Edit locally
+
+Run `npm start` and, in a second terminal, `npm run cms`. Then open http://localhost:8080/admin/. Changes are written straight to the files in this repo, without logging in.
+
 ## Eleventy
 
 Eleventy (11ty) is the static site generator that outputs the HTML files. Data used in the partials can come from front matter, JavaScript data files, or template directory files. See the [documentation](https://www.11ty.dev/docs/) and the [data cascade](https://www.11ty.dev/docs/data-cascade/).
@@ -53,4 +68,5 @@ The site uses Handlebars with [handlebars-helpers](https://github.com/helpers/ha
 
 -   **npm start**: generates the svg sprite, compiles SCSS and TS via WebPack in watch mode, and starts the Eleventy compilation and watch. BrowserSync handles updates.
 -   **npm run build**: generates the svg sprite and compiles html, css and js to the `dist` folder, ready to be served.
+-   **npm run cms**: starts the Decap CMS local server, so `/admin/` can edit your local files.
 -   **npm run prettier-format-all-files**: formats all files with Prettier.
