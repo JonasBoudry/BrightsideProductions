@@ -1,13 +1,577 @@
+# Decap CMS configuration (also works with Sveltia CMS)
+# Docs: https://decapcms.org/docs/configuration-options/
+#
+# Login runs through Netlify Identity + Git Gateway. Every save becomes a commit
+# on main, and Netlify rebuilds the site from it.
+# local_backend: run `npm run cms` next to `npm start` to edit local files at
+# http://localhost:8080/admin/
+#
+# Each collection is a page, and each file is one of the JSON data files that
+# page's templates use (_data/bp/...).
+
 backend:
   name: git-gateway
   branch: main
-media_folder: '/assets/media'
-public_folder: '/assets/media'
+  commit_messages:
+    create: 'CMS: create {{collection}} "{{slug}}"'
+    update: 'CMS: update {{collection}} "{{slug}}"'
+    delete: 'CMS: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'CMS: upload "{{path}}"'
+    deleteMedia: 'CMS: delete "{{path}}"'
+local_backend: true
+site_url: https://www.brightsideproductions.be
+display_url: https://www.brightsideproductions.be
+media_folder: sites/bp/assets/media/uploads
+public_folder: /assets/media/uploads
 collections:
-  - name: 'intro'
-    label: 'Intro'
-    folder: '_data/bmg/intro/test'
-    create: true
-    slug: '---'
-    fields:
-      - { label: 'title', name: 'title', widget: 'string' }
+  - name: homepage
+    label: Homepage
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: contact-cta
+        label: Contact cta
+        file: _data/bp/pages/homepage/contact-cta.json
+        fields:
+          - {label: Id, name: id, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description, name: description, widget: text, required: false}
+          - label: Button
+            name: button
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Label, name: label, widget: string, required: false}
+              - {label: Link, name: link, widget: string, required: false}
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/homepage/content-block.json
+        fields:
+          - {label: Id, name: id, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: header
+        label: Header
+        file: _data/bp/pages/homepage/header.json
+        fields:
+          - label: Logo
+            name: logo
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Link, name: link, widget: string, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/homepage/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+          - label: Anchor
+            name: anchor
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Id, name: id, widget: hidden, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+      - name: production-overview
+        label: Production overview
+        file: _data/bp/pages/homepage/production-overview.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - label: Items
+            name: items
+            widget: list
+            required: false
+            fields:
+              - label: Media
+                name: media
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - {label: Src, name: src, widget: image, required: false, choose_url: true}
+                  - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+                  - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Title, name: title, widget: string, required: false}
+              - {label: Genre, name: genre, widget: string, required: false}
+              - {label: Link, name: link, widget: string, required: false}
+            collapsed: true
+            summary: '{{fields.title}}'
+      - name: video
+        label: Video
+        file: _data/bp/pages/homepage/video.json
+        fields:
+          - {label: Bg color, name: bgColor, widget: hidden, required: false}
+          - label: Src
+            name: src
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Mobile, name: mobile, widget: file, required: false, choose_url: true}
+              - {label: Desktop, name: desktop, widget: file, required: false, choose_url: true}
+  - name: cookie-policy
+    label: Cookie policy
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/cookie-policy/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: disclaimer
+    label: Disclaimer
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/disclaimer/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: privacy
+    label: Privacy
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/privacy/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: productions-between-us
+    label: Productions / Between us
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/between-us/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/productions/between-us/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: productions-broer
+    label: Productions / Broer
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/broer/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/productions/broer/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: productions-eat-more-trees
+    label: Productions / Eat more trees
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/productions/eat-more-trees/content-block.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/eat-more-trees/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/productions/eat-more-trees/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: productions-helmut
+    label: Productions / Helmut
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/helmut/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+      - name: text-block
+        label: Text block
+        file: _data/bp/pages/productions/helmut/text-block.json
+        fields:
+          - {label: Rich text, name: rich-text, widget: text, required: false}
+  - name: productions-made-in-cite
+    label: Productions / Made in cite
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/productions/made-in-cite/content-block.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/made-in-cite/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+  - name: productions-onzen-tour
+    label: Productions / Onzen tour
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/productions/onzen-tour/content-block.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/onzen-tour/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+  - name: productions-over-geld-gesproken
+    label: Productions / Over geld gesproken
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/productions/over-geld-gesproken/content-block.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/over-geld-gesproken/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+  - name: productions-rauw
+    label: Productions / Rauw
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/productions/rauw/content-block.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/rauw/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Subtitle, name: subtitle, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}
+  - name: productions-verstaanbaar
+    label: Productions / Verstaanbaar
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: content-block
+        label: Content block
+        file: _data/bp/pages/productions/verstaanbaar/content-block.json
+        fields:
+          - {label: Title, name: title, widget: string, required: false}
+          - {label: Description 1, name: description-1, widget: text, required: false}
+          - {label: Description 2, name: description-2, widget: text, required: false}
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src mobile, name: srcMobile, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+      - name: homepage-hero
+        label: Homepage hero
+        file: _data/bp/pages/productions/verstaanbaar/homepage-hero.json
+        fields:
+          - label: Media
+            name: media
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: image, required: false, choose_url: true}
+              - {label: Src desktop, name: srcDesktop, widget: image, required: false, choose_url: true}
+              - {label: Alt, name: alt, widget: string, required: false}
+              - {label: Width, name: width, widget: string, required: false}
+              - {label: Height, name: height, widget: string, required: false}
+              - {label: Loading, name: loading, widget: hidden, required: false}
+          - {label: Title, name: title, widget: string, required: false}
+          - label: Link
+            name: link
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Src, name: src, widget: string, required: false}
+              - {label: Label, name: label, widget: string, required: false}

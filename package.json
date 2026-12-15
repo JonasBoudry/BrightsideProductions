@@ -67,7 +67,8 @@
 		"build-static-site": "npm-run-all --serial build-static-site:*",
 		"build-static-site:webpack": "webpack --mode=production",
 		"build-static-site:11ty": "eleventy",
-		"prettier-format-all-files": "npx prettier --write ."
+		"prettier-format-all-files": "npx prettier --write .",
+		"cms": "npx decap-server"
 	},
 	"browserslist": [
 		"defaults, last 3 iOS versions, not IE 11"
