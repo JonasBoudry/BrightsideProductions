@@ -17,5 +17,7 @@
 			"module": true,
 			"defer": true
 		}
-	]
+	],
+	"lang": "en",
+	"locale": "en_BE"
 }

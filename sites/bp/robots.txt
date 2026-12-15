@@ -1,5 +1,5 @@
 # ------------------------------
-# Brightside Media Group Robots.txt
+# Brightside Productions robots.txt
 # Optimized for SEO & Crawl Efficiency
 # ------------------------------
 

@@ -62,7 +62,6 @@ module.exports = (env, options) => {
 		resolve: {
 			extensions: [".ts", ".tsx", ".js", ".jsx", ".scss", ".css"],
 			alias: {
-				starter: path.resolve(__dirname, "sites/starter/scss"),
 				bp: path.resolve(
 					__dirname,
 					"sites/bp/scss"
