@@ -73,4 +73,16 @@
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
    </url>
+   <url>
+      <loc>https://www.brightsideproductions.be/cookie-policy/</loc>
+      <lastmod>2026-12-15</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.5</priority>
+   </url>
+   <url>
+      <loc>https://www.brightsideproductions.be/disclaimer/</loc>
+      <lastmod>2026-12-15</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.5</priority>
+   </url>
 </urlset>
