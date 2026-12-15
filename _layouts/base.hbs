@@ -3,7 +3,7 @@ pageId: base
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="{{#if lang}}{{lang}}{{else}}nl{{/if}}">
 
 <head>
 	<title>{{> common/atoms/page-title }}</title>
@@ -16,7 +16,20 @@ pageId: base
 	<meta property="og:site_name" content="{{sitename}}" />
 	<meta property="og:title" content="{{title}}" />
 	<meta property="og:type" content="website">
-	<meta property="og:url" content="{{urlname}}">
+	<meta property="og:url" content="{{#if canonical}}{{canonical}}{{else}}{{urlname}}{{/if}}">
+	<meta property="og:description" content="{{description}}">
+	{{#if locale}}<meta property="og:locale" content="{{locale}}">{{/if}}
+
+	{{#if urlname}}
+	<link rel="canonical" href="{{#if canonical}}{{canonical}}{{else}}{{urlname}}{{/if}}">
+	{{/if}}
+	{{#if urlNl}}
+	<link rel="alternate" hreflang="nl" href="{{urlNl}}">
+	<link rel="alternate" hreflang="x-default" href="{{urlNl}}">
+	{{/if}}
+	{{#if urlEn}}
+	<link rel="alternate" hreflang="en" href="{{urlEn}}">
+	{{/if}}
 
 	{{#if noFollow}}
 	<meta name="robots" content="noindex,nofollow">
@@ -33,20 +46,11 @@ pageId: base
 		})(window, document, 'script', 'dataLayer', 'GTM-KL6XFLK9');</script>
 	<!-- End Google Tag Manager -->
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
-		media="print" onload="this.media='all'">
+	<link rel="preload" href="/assets/fonts/nunito-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-	<noscript>
-		<link rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap">
-	</noscript>
-
-	<link rel="preload" as="image" href="/assets/media/images/hero-banner.png"
-		imagesrcset="/assets/media/images/hero-banner.png 1280w, /assets/media/images/hero-banner.png 640w"
-		imagesizes="100vw">
+	{{#if isHomepage}}
+	<link rel="preload" as="image" href="/assets/media/images/hero-banner.avif" type="image/avif" fetchpriority="high">
+	{{/if}}
 
 	<style>
 		/* Critical CSS only */
@@ -85,11 +89,6 @@ pageId: base
     ]
   }
   </script>
-
-
-	{{#if hasOverviewPageStyling}}
-	<link rel="stylesheet" href="/sites/overview-page/assets/css/overview-page.css" type="text/css">
-	{{/if}}
 
 	{{#each cssFiles}}
 	<link rel="stylesheet" href="{{path}}" type="text/css" {{#if mediaQuery}}media="{{mediaQuery}}" {{/if}}>

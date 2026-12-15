@@ -1,5 +1,6 @@
+var fs = require("fs");
 var glob = require("glob");
-var sites = glob.sync("./sites/!(epishell)*/");
+var sites = glob.sync("./sites/*/");
 var yaml = require("js-yaml");
 
 var pathShortCode = require("./infrastructure/eleventy/shortcodes/buildUrl");
@@ -13,11 +14,14 @@ module.exports = function (eleventyConfig) {
 	require("handlebars-helpers")({ handlebars: handlebars });
 	eleventyConfig.setLibrary("hbs", handlebars);
 
-	// Copy assets for each website, except epishell.
+	// Copy assets for each website.
 	sites.forEach((element) => {
-		console.log(element);
 		eleventyConfig.addPassthroughCopy(`${element}/assets`);
 		eleventyConfig.addPassthroughCopy(`${element}/admin`);
+
+		// Root files for crawlers: robots.txt, llms.txt and the sitemaps
+		eleventyConfig.addPassthroughCopy(`${element}/*.txt`);
+		eleventyConfig.addPassthroughCopy(`${element}/**/sitemap.xml`);
 	});
 
 	eleventyConfig.addShortcode("buildUrl", pathShortCode);

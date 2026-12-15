@@ -54,6 +54,8 @@ function getRules(isDevelopment) {
 					options: {
 						sourceMap: isDevelopment,
 						implementation: require("sass"), // Use dart-sass, instead of node-sass, for SASS compilation (no dependencies)
+						// No @charset/BOM in the output: a BOM in the middle of the bundled CSS breaks the rule after it
+						sassOptions: { charset: false },
 					},
 				},
 			],

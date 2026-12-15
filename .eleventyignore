@@ -1,8 +1,7 @@
-.azure/
 node_modules/
 dist/
 infrastructure/
-Properties/
-readme.md
+README.md
 package.json
 .eleventy.js
+_tmpl/
