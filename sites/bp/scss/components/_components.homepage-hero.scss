@@ -66,7 +66,9 @@
 /* ---------------------------- */
 /* Below-the-fold optimization */
 
-section:not(.c-homepage-intro) {
+/* Only sections from the third one down: the first sections are in view on load,
+   and an 800px placeholder there made the page jump when they rendered (CLS). */
+main > section:nth-of-type(n+3) {
 	content-visibility: auto;
-	contain-intrinsic-size: 800px;
+	contain-intrinsic-size: auto 800px;
 }

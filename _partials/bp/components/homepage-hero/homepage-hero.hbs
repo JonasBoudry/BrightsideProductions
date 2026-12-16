@@ -5,21 +5,21 @@
             <picture>
                 {{#if media.srcDesktopAvif}}
                 <!-- AVIF -->
-                <source srcset="{{media.srcDesktopAvif}} 1280w, {{media.srcMobileAvif}} 640w" type="image/avif">
+                <source srcset="{{media.srcDesktopAvif}} 1280w, {{mobileSrc media.srcMobileAvif}} 800w" type="image/avif">
                 {{/if}}
 
                 {{#if media.srcDesktopWebp}}
                 <!-- WebP -->
-                <source srcset="{{media.srcDesktopWebp}} 1280w, {{media.srcMobileWebp}} 640w" type="image/webp">
+                <source srcset="{{media.srcDesktopWebp}} 1280w, {{mobileSrc media.srcMobileWebp}} 800w" type="image/webp">
                 {{/if}}
 
                 <!-- Fallback -->
-                <img class="o-fit" src="{{media.srcDesktop}}" srcset="{{media.srcDesktop}} 1280w, {{media.src}} 640w"
+                <img class="o-fit" src="{{media.srcDesktop}}" srcset="{{media.srcDesktop}} 1280w, {{mobileSrc media.src}} 800w"
                     sizes="(max-width: 768px) 100vw, 100vw" width="{{media.width}}" height="{{media.height}}"
                     alt="{{media.alt}}" fetchpriority="high" decoding="async">
             </picture>
             <img class="o-fit" alt="{{media.alt}}" width="{{media.width}}" height="{{media.height}}"
-                src="{{media.srcDesktop}}" srcset="{{media.srcDesktop}} 1280w,{{media.src}} 640w" fetchpriority="high">
+                src="{{media.srcDesktop}}" srcset="{{media.srcDesktop}} 1280w,{{mobileSrc media.src}} 800w" fetchpriority="high">
         </div>
         <div class="hero-banner__content">
             <div class="title-accent">

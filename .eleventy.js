@@ -27,6 +27,15 @@ module.exports = function (eleventyConfig) {
 	eleventyConfig.addShortcode("buildUrl", pathShortCode);
 	eleventyConfig.addFilter("sortByTitle", sortByTitle);
 
+	// Smaller mobile image: /x/y.avif -> /x/y-800.avif when that file exists
+	handlebars.registerHelper("mobileSrc", function (src) {
+		if (typeof src !== "string") return src;
+		var m = src.match(/^\/assets\/(.+)\.(avif|jpe?g|png|webp)$/i);
+		if (!m) return src;
+		var rel = m[1] + "-800." + m[2];
+		return glob.sync("sites/*/assets/" + rel).length ? "/assets/" + rel : src;
+	});
+
 	handlebars.registerHelper("svg", function (filePath) {
 		let path = "." + filePath;
 		let content = fs.readFileSync(path, "utf8");

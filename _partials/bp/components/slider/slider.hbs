@@ -3,7 +3,7 @@
     <ul class="slider__list swiper-wrapper">
         {{#each items}}
         <li class="slider__item swiper-slide">
-            <img class="o-fit" src="{{src}}" alt="{{alt}}" width="{{width}}" height="{{height}}"
+            <img class="o-fit" src="{{src}}" srcset="{{mobileSrc src}} 800w,{{src}} 2000w" sizes="100vw" alt="{{alt}}" width="{{width}}" height="{{height}}"
                 loading="{{loading}}" />
         </li>
         {{/each}}
