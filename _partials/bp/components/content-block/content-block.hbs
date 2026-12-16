@@ -6,7 +6,7 @@
             {{> common/atoms/rich-text rich-text=description-1}}
 
             <div class="image u-hide-desktop">
-                <img class="o-fit" src="{{media.srcMobile}}" alt="{{media.alt}}" width="{{media.width}}"
+                <img class="o-fit" src="{{media.srcMobile}}" srcset="{{mobileSrc media.srcMobile}} 800w,{{media.srcMobile}} 2000w" sizes="100vw" alt="{{media.alt}}" width="{{media.width}}"
                     height="{{media.height}}" loading="{{loading}}" />
             </div>
 
@@ -14,7 +14,7 @@
         </div>
     </div>
     <div class="content-block__media u-hide-until-desktop">
-        <img class="o-fit" src="{{media.src}}" alt="{{media.alt}}" width="{{media.width}}" height="{{media.height}}"
+        <img class="o-fit" src="{{media.src}}" srcset="{{mobileSrc media.src}} 800w,{{media.src}} 2000w" sizes="100vw" alt="{{media.alt}}" width="{{media.width}}" height="{{media.height}}"
             loading="{{loading}}" />
     </div>
 </div>
