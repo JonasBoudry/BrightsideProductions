@@ -73,21 +73,38 @@ pageId: base
 	</style>
 
 	<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Brightside Productions",
-    "url": "https://www.brightsideproductions.be",
-    "logo": "https://www.brightsideproductions.be/assets/media/images/logo.png",
-    "description": "Belgium-based film production company producing films and documentaries.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "BE"
-    },
-    "sameAs": [
-      "https://www.linkedin.com/company/brightside-productions"
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.brightsideproductions.be/#organization",
+  "name": "Brightside Productions",
+  "legalName": "Brightside Productions BV",
+  "url": "https://www.brightsideproductions.be/",
+  "logo": "https://www.brightsideproductions.be/assets/media/images/logo.png",
+  "description": "Belgium-based film production company producing films and documentaries.",
+  "email": "info@brightsideproductions.be",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Prins Boudewijnlaan 119",
+    "postalCode": "2610",
+    "addressLocality": "Antwerpen",
+    "addressCountry": "BE"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "KBO",
+    "value": "0805.334.382"
+  },
+  "parentOrganization": {
+    "@id": "https://www.brightsidemediagroup.be/#organization",
+    "name": "Brightside Media Group",
+    "url": "https://www.brightsidemediagroup.be/"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/brightside-productions/",
+    "https://www.instagram.com/brightsideprod_/"
+  ]
+}
   </script>
 
 	{{#each cssFiles}}
